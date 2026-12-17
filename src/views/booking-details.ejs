@@ -1,0 +1,25 @@
+<%- include('partials/header', { title: 'Booking details' }) %>
+<section class="card confirmation">
+  <p class="eyebrow">Booking details</p>
+  <h1><%= booking.offer.origin %> <span aria-hidden="true">→</span> <%= booking.offer.destination %></h1>
+  <p>Flight <strong><%= booking.offer.flightNumber %></strong></p>
+  <p><%= new Date(booking.offer.departureAt).toLocaleString() %> – <%= new Date(booking.offer.arrivalAt).toLocaleString() %></p>
+  <p>Hold <strong><%= booking.holdReference %></strong></p>
+  <p>Total <strong><%= formatPkr(booking.amountPaisa) %></strong></p>
+  <p>Booking status <strong><%= booking.state %></strong></p>
+  <% if (booking.pnr) { %><p>PNR <strong><%= booking.pnr %></strong></p><% } %>
+  <% if (paymentStatus) { %><p>Payment status <strong><%= paymentStatus %></strong></p><% } %>
+  <h2>Fare rules snapshot</h2>
+  <ul>
+    <li><%= booking.offer.fareRules.refundable ? 'Refundable, subject to fee' : 'Non-refundable' %></li>
+    <li><%= booking.offer.fareRules.changes %></li>
+    <li><%= booking.offer.fareRules.baggage %></li>
+  </ul>
+  <% if (['HELD', 'PAYMENT_PENDING', 'PAID_PENDING_ISSUANCE', 'ISSUANCE_PENDING', 'TICKETED'].includes(booking.state)) { %>
+    <form method="post" action="/bookings/<%= encodeURIComponent(booking.id) %>/cancel">
+      <p class="muted">Cancellation is subject to the fare rules captured above.</p>
+      <button class="button secondary" type="submit">Request cancellation</button>
+    </form>
+  <% } %>
+</section>
+<%- include('partials/footer') %>

@@ -1,0 +1,22 @@
+{
+  "name": "travel-pk-flight-booking-assessment",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Synthetic flight booking assessment service with MySQL, Express and EJS",
+  "main": "app.js",
+  "scripts": {
+    "start": "node src/app.js",
+    "dev": "node --watch src/app.js",
+    "db:init": "node src/database/init.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "dotenv": "^18.0.10",
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "mysql2": "^3.27.0"
+  }
+}

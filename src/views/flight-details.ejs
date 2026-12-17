@@ -1,0 +1,33 @@
+<%- include('partials/header', { title: 'Flight details' }) %>
+<a class="back-link" href="/">← All flights</a>
+<section class="card detail-card">
+  <p class="eyebrow">Flight details</p>
+  <h1><%= flight.origin %> <span aria-hidden="true">→</span> <%= flight.destination %></h1>
+  <p><strong><%= flight.flight_number %></strong> · <%= new Date(flight.departure_at).toLocaleString() %> to <%= new Date(flight.arrival_at).toLocaleString() %></p>
+  <div class="price-breakdown">
+    <span>Base fare</span><strong><%= formatPkr(flight.base_fare_paisa) %></strong>
+    <span>Taxes and fees</span><strong><%= formatPkr(flight.taxes_paisa) %></strong>
+    <span class="total-label">Total per traveler</span><strong class="total"><%= formatPkr(flight.base_fare_paisa + flight.taxes_paisa) %></strong>
+  </div>
+  <h2>Fare rules</h2>
+  <ul>
+    <li><%= flight.fare_rules.refundable ? 'Refundable, subject to fee' : 'Non-refundable' %></li>
+    <li><%= flight.fare_rules.changes %></li>
+    <li><%= flight.fare_rules.baggage %></li>
+    <% if (flight.fare_rules.refundable) { %>
+      <li>Cancellation fee: <%= formatPkr(flight.fare_rules.cancellation_fee_paisa) %></li>
+    <% } %>
+  </ul>
+  <p class="muted"><%= flight.seats_left %> seat(s) currently available. Availability is rechecked when you place a hold.</p>
+</section>
+<section class="card form-card">
+  <h2>Traveler contact information</h2>
+  <p>Enter the lead traveler's name as shown on their travel document. This assessment does not request passport numbers or card details.</p>
+  <form method="post" action="/flights/<%= encodeURIComponent(flight.id) %>/hold">
+    <label>Full name<input name="name" autocomplete="name" minlength="2" maxlength="120" required></label>
+    <label>Email<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+    <label>Phone<input type="tel" name="phone" autocomplete="tel" minlength="7" maxlength="32" required></label>
+    <button class="button" type="submit">Hold this flight for 20 minutes</button>
+  </form>
+</section>
+<%- include('partials/footer') %>

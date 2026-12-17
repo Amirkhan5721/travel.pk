@@ -1,0 +1,8 @@
+<%- include('partials/header', { title: 'Something went wrong' }) %>
+<section class="card confirmation">
+  <p class="eyebrow">Request could not be completed</p>
+  <h1><%= status %></h1>
+  <p><%= message %></p>
+  <a class="button" href="/">Return to flights</a>
+</section>
+<%- include('partials/footer') %>

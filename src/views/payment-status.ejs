@@ -1,0 +1,17 @@
+<%- include('partials/header', { title: 'Payment status' }) %>
+<section class="card confirmation">
+  <p class="eyebrow">Payment status</p>
+  <h1>
+    <% if (booking.state === 'TICKETED') { %>Ticket issued
+    <% } else if (booking.state === 'PAYMENT_FAILED') { %>Payment was not completed
+    <% } else if (booking.state === 'REFUNDED') { %>Payment refunded
+    <% } else if (booking.state === 'REFUND_PENDING') { %>Refund processing
+    <% } else { %>Payment is processing<% } %>
+  </h1>
+  <p>Hold <strong><%= booking.holdReference %></strong> · <%= formatPkr(booking.amountPaisa) %></p>
+  <p>Booking state: <strong><%= booking.state %></strong></p>
+  <% if (booking.pnr) { %><p>Airline PNR: <strong><%= booking.pnr %></strong></p><% } %>
+  <p class="muted">The simulated provider reports asynchronously. Refresh this page to see the latest status.</p>
+  <a class="button secondary" href="/bookings/<%= encodeURIComponent(booking.id) %>">View booking</a>
+</section>
+<%- include('partials/footer') %>

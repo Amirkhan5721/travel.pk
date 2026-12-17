@@ -1,0 +1,23 @@
+<%- include('partials/header', { title: 'Compare flights' }) %>
+<section class="hero">
+  <p class="eyebrow">Fly with confidence</p>
+  <h1>Compare flights from Pakistan</h1>
+  <p>Review the total fare and fare rules before placing a temporary hold.</p>
+</section>
+<section class="flight-list" aria-label="Available flights">
+  <% for (const flight of flights) { %>
+    <article class="card flight-card">
+      <div>
+        <p class="route"><%= flight.origin %> <span aria-hidden="true">→</span> <%= flight.destination %></p>
+        <p class="muted"><strong><%= flight.flight_number %></strong> · <%= new Date(flight.departure_at).toLocaleString() %></p>
+        <p class="muted">Arrives <%= new Date(flight.arrival_at).toLocaleString() %></p>
+      </div>
+      <div class="fare-summary">
+        <strong><%= formatPkr(flight.base_fare_paisa + flight.taxes_paisa) %></strong>
+        <span><%= flight.seats_left %> seats left</span>
+        <a class="button" href="/flights/<%= encodeURIComponent(flight.id) %>">View fare</a>
+      </div>
+    </article>
+  <% } %>
+</section>
+<%- include('partials/footer') %>

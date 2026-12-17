@@ -1,0 +1,17 @@
+<%- include('partials/header', { title: 'Hold confirmed' }) %>
+<section class="card confirmation">
+  <p class="eyebrow">Temporary hold created</p>
+  <h1>Review your booking</h1>
+  <p>Hold reference <strong><%= hold.holdReference %></strong></p>
+  <p><strong><%= hold.offer.flightNumber %></strong> · <%= hold.offer.origin %> to <%= hold.offer.destination %></p>
+  <p>Departure: <%= new Date(hold.offer.departureAt).toLocaleString() %></p>
+  <p>Total fare: <strong><%= formatPkr(hold.amountPaisa) %></strong></p>
+  <p class="notice">Held until <%= new Date(hold.expiresAt).toLocaleString() %>. Payment acceptance is asynchronous; ticketing starts only after a timely successful payment.</p>
+  <form method="post" action="/pay">
+    <input type="hidden" name="holdReference" value="<%= hold.holdReference %>">
+    <input type="hidden" name="idempotencyKey" value="<%= idempotencyKey %>">
+    <button class="button" type="submit">Continue to simulated payment</button>
+  </form>
+  <p class="muted">Customer access token is stored in this browser as a booking-scoped, HttpOnly cookie. No real payment credentials are collected.</p>
+</section>
+<%- include('partials/footer') %>

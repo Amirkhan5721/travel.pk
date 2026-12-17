@@ -1,0 +1,318 @@
+:root {
+  --green: #01411c;        /* Pakistan green */
+  --green-dark: #012d13;
+  --green-soft: #e8f3ec;
+  --accent: #f5a623;
+  --text: #1c2630;
+  --muted: #667085;
+  --border: #e2e8f0;
+  --bg: #f5f7fa;
+  --card: #ffffff;
+  --radius: 14px;
+  --shadow: 0 2px 10px rgba(16, 24, 40, 0.06);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  line-height: 1.6;
+  color: var(--text);
+  background: var(--bg);
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+h1, h2 {
+  line-height: 1.25;
+  margin: 0 0 12px;
+}
+
+h1 { font-size: 1.9rem; }
+h2 { font-size: 1.2rem; margin-top: 24px; }
+
+p { margin: 0 0 10px; }
+
+a { color: var(--green); }
+
+/* ---------- Header aur footer ---------- */
+.site-header {
+  background: var(--green);
+  color: #fff;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.brand {
+  color: #fff;
+  font-size: 1.5rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.brand span {
+  color: var(--accent);
+}
+
+.header-note {
+  font-size: 0.85rem;
+  opacity: 0.85;
+}
+
+.container {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 28px 16px 48px;
+  flex: 1;
+}
+
+.site-footer {
+  text-align: center;
+  padding: 18px 16px;
+  font-size: 0.85rem;
+  color: var(--muted);
+  border-top: 1px solid var(--border);
+  background: #fff;
+}
+
+.site-footer p { margin: 0; }
+
+/* ---------- Hero (flights page ka upar wala hissa) ---------- */
+.hero {
+  background: linear-gradient(135deg, var(--green), #0a6b32);
+  color: #fff;
+  padding: 32px 24px;
+  border-radius: var(--radius);
+  margin-bottom: 24px;
+}
+
+.hero h1 { margin-bottom: 8px; }
+.hero p:last-child { margin-bottom: 0; opacity: 0.92; }
+
+.eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.card .eyebrow {
+  color: var(--green);
+}
+
+/* ---------- Card ---------- */
+.card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 24px;
+  margin-bottom: 20px;
+}
+
+/* ---------- Flights ki list ---------- */
+.flight-list {
+  display: grid;
+  gap: 16px;
+}
+
+.flight-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 0;
+}
+
+.route {
+  font-size: 1.4rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  color: var(--green);
+}
+
+.fare-summary {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  text-align: right;
+}
+
+.fare-summary strong {
+  font-size: 1.25rem;
+}
+
+.fare-summary span {
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+/* ---------- Text ke styles ---------- */
+.muted {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.notice {
+  background: #fff8e6;
+  border-left: 4px solid var(--accent);
+  padding: 12px 14px;
+  border-radius: 8px;
+  margin: 16px 0;
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-block;
+  background: var(--green);
+  color: #fff;
+  border: 2px solid var(--green);
+  padding: 10px 20px;
+  border-radius: 10px;
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.button:hover {
+  background: var(--green-dark);
+  border-color: var(--green-dark);
+}
+
+.button.secondary {
+  background: transparent;
+  color: var(--green);
+}
+
+.button.secondary:hover {
+  background: var(--green-soft);
+  border-color: var(--green);
+}
+
+.button:focus-visible,
+input:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---------- Flight ki details ---------- */
+.back-link {
+  display: inline-block;
+  margin-bottom: 14px;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.back-link:hover { text-decoration: underline; }
+
+.price-breakdown {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 8px 16px;
+  background: var(--green-soft);
+  padding: 16px;
+  border-radius: 10px;
+  margin: 16px 0;
+}
+
+.price-breakdown strong {
+  text-align: right;
+}
+
+.price-breakdown .total-label,
+.price-breakdown .total {
+  border-top: 1px solid #b9d9c4;
+  padding-top: 10px;
+  font-weight: 700;
+}
+
+.price-breakdown .total {
+  font-size: 1.2rem;
+  color: var(--green);
+}
+
+.detail-card ul,
+.confirmation ul {
+  padding-left: 20px;
+  margin: 0 0 12px;
+}
+
+.detail-card li,
+.confirmation li {
+  margin-bottom: 4px;
+}
+
+/* ---------- Form ---------- */
+.form-card form {
+  display: grid;
+  gap: 16px;
+  margin-top: 12px;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+input {
+  font: inherit;
+  padding: 10px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  background: #fff;
+  width: 100%;
+}
+
+input:focus {
+  border-color: var(--green);
+}
+
+/* ---------- Confirmation, status, error pages ---------- */
+.confirmation form {
+  margin-top: 16px;
+}
+
+.confirmation strong {
+  color: var(--green);
+}
+
+/* ---------- Mobile ke liye ---------- */
+@media (max-width: 600px) {
+  h1 { font-size: 1.5rem; }
+
+  .site-header { padding: 12px 16px; }
+
+  .flight-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .fare-summary {
+    align-items: stretch;
+    text-align: left;
+  }
+
+  .fare-summary .button {
+    width: 100%;
+  }
+
+  .card { padding: 18px; }
+}
